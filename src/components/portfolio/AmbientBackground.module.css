@@ -1,0 +1,49 @@
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 10%, transparent 78%);
+  opacity: 0.25;
+}
+
+.orb {
+  position: absolute;
+  width: 28rem;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: var(--accent);
+  filter: blur(110px);
+  opacity: 0.14;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.orbOne {
+  top: -16rem;
+  left: -10rem;
+}
+
+.orbTwo {
+  top: 38%;
+  right: -19rem;
+  width: 36rem;
+  animation-delay: -7s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+
+  to {
+    transform: translate3d(5rem, 3rem, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb {
+    animation: none;
+  }
+}
