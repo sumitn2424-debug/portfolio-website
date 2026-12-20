@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Hide scrollbar without disabling scrolling */
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 @theme inline {
   --color-page: var(--background);
   --color-ink: var(--foreground);
